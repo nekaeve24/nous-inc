@@ -217,9 +217,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <a href="#process">Process</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
-      <a class="btn btn-primary nav-cta" href="#contact">Book a discovery call</a>
+      <a class="btn btn-primary nav-cta" href="#contact" data-inquiry="discovery">Book a discovery call</a>
     </nav>
-    <a class="btn btn-primary nav-cta" href="#contact" style="display:none" id="mobileCta">Book a discovery call</a>
+    <a class="btn btn-primary nav-cta" href="#contact" data-inquiry="discovery" style="display:none" id="mobileCta">Book a discovery call</a>
   </div>
 </header>
 
@@ -232,7 +232,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         <h1 style="margin-top:20px">Your hiring AI needs an independent bias audit. I run the audit — and build the governance behind it.</h1>
         <p class="lede">Nous Inc. is an independent AI auditing and governance practice for employers. If you use an automated employment decision tool (AEDT) to screen, score, or rank candidates in New York City, the law requires an independent bias audit, a public summary, and notice to candidates. We help employers — hospitals and health systems, staffing firms, and other high-volume hiring organizations — get there, with the documentation to prove it.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact">Book a discovery call →</a>
+          <a class="btn btn-primary" href="#contact" data-inquiry="discovery">Book a discovery call →</a>
           <a class="btn btn-ghost" href="#checker">Check if LL 144 applies to you</a>
         </div>
         <p class="hero-note">Nous Inc. is independent — not your vendor, not your ATS provider. Fixed-scope engagements, quoted after a short discovery call.</p>
@@ -532,7 +532,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         <h2 style="margin-top:10px;font-size:1.6rem">Work with me</h2>
         <p style="color:var(--muted);margin:12px 0 0;max-width:44em;line-height:1.7">Want to become an auditor? I’m building Nous Inc. and bringing on people who want to learn this work — how a bias audit is run, how the numbers are read, and how governance is built to hold up. If that sounds like you, book a discovery call and tell me about yourself.</p>
         <div style="margin-top:20px">
-          <a class="btn btn-primary" href="#contact">Work with me</a>
+          <a class="btn btn-primary" href="#contact" data-inquiry="work">Work with me</a>
         </div>
       </div>
     </div>
@@ -558,12 +558,86 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <section id="contact" style="padding-top:20px">
     <div class="wrap">
       <div class="contact-box">
-        <h2>Book a discovery call</h2>
-        <p>Booking a discovery call is the only way to contact Nous Inc. On the 30-minute call, tell us what hiring tools you use and when you need to be compliant. Founder Neka Everett leads every call and, if we’re a fit, you will get a fixed-scope quote — no hourly meter running.</p>
-        <p>Now booking — engagements are kept intentionally small, so every audit gets senior attention. Come to the call with the hiring tools you use, the roles they touch, and your compliance deadline.</p>
-        <div style="margin-top:24px">
-          <a class="btn btn-white" href="#contact">Book a discovery call</a>
-        </div>
+        <span class="mono">Contact Nous Inc.</span>
+        <h2 style="margin-top:10px">Book a discovery call — or work with me</h2>
+        <p>Fill out the form below and send it — your message comes straight to my inbox. This is the same form for both — booking a call and working with me — just pick what you're here for in the first dropdown.</p>
+        <p>On a 30-minute discovery call, tell me what hiring tools you use, the roles they touch, and when you need to be compliant. I lead every call myself and, if we're a fit, you'll get a fixed-scope quote — no hourly meter running. Now booking — engagements are kept intentionally small, so every audit gets senior attention.</p>
+        <p style="font-size:.9rem">If you're here to work with me, choose “Work with me” below and tell me about yourself and the work you want to learn.</p>
+
+        <form class="contact-form" id="contactForm" action="https://formsubmit.co/neka.everett@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New request from Nous Inc. website">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="true">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div>
+            <label for="cf-name">Your name *
+              <input id="cf-name" name="Name" type="text" autocomplete="name" placeholder="Full name" required>
+            </label>
+          </div>
+          <div>
+            <label for="cf-email">Work email *
+              <input id="cf-email" name="Email" type="email" autocomplete="email" placeholder="you@company.com" required>
+            </label>
+          </div>
+          <div>
+            <label for="cf-company">Company / organization
+              <input id="cf-company" name="Company" type="text" autocomplete="organization" placeholder="Company name">
+            </label>
+          </div>
+          <div>
+            <label for="cf-phone">Phone
+              <input id="cf-phone" name="Phone" type="tel" autocomplete="tel" placeholder="Best number to reach you">
+            </label>
+          </div>
+          <div>
+            <label for="cf-inquiry">I'm here to *
+              <select id="cf-inquiry" name="Inquiry type" required>
+                <option value="Book a discovery call" selected>Book a discovery call</option>
+                <option value="Work with me — join Nous Inc.">Work with me — join Nous Inc.</option>
+                <option value="General question">General question</option>
+              </select>
+            </label>
+          </div>
+          <div>
+            <label for="cf-service">Service you're interested in
+              <select id="cf-service" name="Service interested in">
+                <option value="Not sure yet" selected>Not sure yet — help me figure it out</option>
+                <option value="Readiness Check">Readiness Check</option>
+                <option value="Full Audit — Local Law 144">Full Audit — Local Law 144</option>
+                <option value="Framework + Annual Audit">Framework + Annual Audit</option>
+                <option value="Work with me / role at Nous Inc.">Work with me / role at Nous Inc.</option>
+                <option value="Something else">Something else</option>
+              </select>
+            </label>
+          </div>
+          <div>
+            <label for="cf-deadline">When do you need to be compliant?
+              <input id="cf-deadline" name="Compliance deadline" type="text" placeholder="e.g. March 2027, ASAP, no fixed date">
+            </label>
+          </div>
+          <div>
+            <label for="cf-tools">Hiring tools you use
+              <input id="cf-tools" name="Hiring tools used" type="text" placeholder="e.g. Greenhouse, HireVue, Workday — or “not sure”">
+            </label>
+          </div>
+          <div class="full">
+            <label for="cf-message">Tell me more *
+              <textarea id="cf-message" name="Message" placeholder="For a discovery call: the roles you hire for, the tools above, and anything else I should know before we talk.&#10;&#10;For work with me: a little about yourself, your background, and why this work interests you." required></textarea>
+            </label>
+          </div>
+          <div class="full" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+            <button class="btn btn-white" type="submit" id="cfSubmit" style="min-width:220px">Book a discovery call</button>
+            <span style="font-size:.88rem;color:#d8e8e2;line-height:1.5">One press sends this form straight to my inbox at Nous Inc. You'll get a reply at the email you entered to schedule your call.</span>
+          </div>
+          <div class="full" id="cfConfirm" role="status" aria-live="polite" style="display:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:18px 20px;font-size:.98rem;line-height:1.65;color:#fff">
+            <strong>✓ Your request was received.</strong><br>
+            Thank you — your discovery call request is in my inbox. I'll reply at the email you entered to schedule our 30-minute call.
+          </div>
+          <div class="full" id="cfError" role="alert" style="display:none;background:rgba(255,120,110,.14);border:1px solid rgba(255,150,140,.5);border-radius:6px;padding:14px 16px;font-size:.92rem;line-height:1.6;color:#fff">
+            Sorry — your request didn't go through just now. Please check your connection and press “Book a discovery call” again.
+          </div>
+        </form>
       </div>
     </div>
   </section>
@@ -578,6 +652,63 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 
 <script>
 (function(){
+  // Contact form: both "Book a discovery call" and "Work with me" open the same form.
+  // Clicking either preselects the right inquiry type (and service for Work with me).
+  var inquirySel = document.getElementById('cf-inquiry');
+  var serviceSel = document.getElementById('cf-service');
+  document.querySelectorAll('[data-inquiry]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var kind = el.getAttribute('data-inquiry');
+      if(!inquirySel) return;
+      if(kind === 'work'){
+        inquirySel.value = 'Work with me — join Nous Inc.';
+        if(serviceSel) serviceSel.value = 'Work with me / role at Nous Inc.';
+      } else {
+        inquirySel.value = 'Book a discovery call';
+        if(serviceSel && serviceSel.value === 'Work with me / role at Nous Inc.') serviceSel.value = 'Not sure yet';
+      }
+    });
+  });
+
+  // Contact form submit: sends in the background via FormSubmit's AJAX endpoint
+  // and shows the on-page "request received" confirmation only on real success.
+  var cform = document.getElementById('contactForm');
+  if(cform){
+    cform.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var btn = document.getElementById('cfSubmit');
+      var confirmBox = document.getElementById('cfConfirm');
+      var errorBox = document.getElementById('cfError');
+      if(errorBox) errorBox.style.display = 'none';
+      if(btn){ btn.disabled = true; btn.textContent = 'Sending…'; }
+      var data = {};
+      new FormData(cform).forEach(function(v, k){ data[k] = v; });
+      data['_template'] = 'table';
+      fetch('https://formsubmit.co/ajax/neka.everett@gmail.com', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(data)
+      }).then(function(res){
+        if(!res.ok) throw new Error('send failed');
+        return res.json();
+      }).then(function(){
+        cform.reset();
+        if(inquirySel) inquirySel.value = 'Book a discovery call';
+        if(confirmBox){
+          confirmBox.style.display = 'block';
+          confirmBox.scrollIntoView({behavior:'smooth', block:'center'});
+        }
+        if(btn){ btn.disabled = false; btn.textContent = 'Book a discovery call'; }
+      }).catch(function(){
+        if(errorBox){
+          errorBox.style.display = 'block';
+          errorBox.scrollIntoView({behavior:'smooth', block:'center'});
+        }
+        if(btn){ btn.disabled = false; btn.textContent = 'Book a discovery call'; }
+      });
+    });
+  }
+
   // Mobile CTA visibility
   var mq = window.matchMedia('(max-width: 859px)');
   function sync(){ document.getElementById('mobileCta').style.display = mq.matches ? 'inline-flex' : 'none'; }
